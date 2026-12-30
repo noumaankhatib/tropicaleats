@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ProductCard } from '../components/Cards'
-import { Button, Chip, Container, EmptyState, Notice, SectionHeading, Select, Skeleton } from '../components/ui'
+import { Button, Chip, Container, EmptyState, SectionHeading, Select, Skeleton } from '../components/ui'
 import { categories, products, shop, type Category } from '../content'
 import { useStock } from '../lib/stock'
 import { useTitle } from '../lib/title'
@@ -84,11 +84,6 @@ export function Shop() {
         {list.length} {list.length === 1 ? 'product' : 'products'}
         {stock.status === 'loading' && <span className="ml-2">· checking stock…</span>}
       </p>
-      {stock.status === 'error' && (
-        <div className="mt-4">
-          <Notice tone="error">{shop.stockError}</Notice>
-        </div>
-      )}
 
       {list.length === 0 ? (
         <div className="mt-10">
