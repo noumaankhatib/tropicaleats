@@ -60,11 +60,17 @@ export function Header({ overlay }: { overlay?: boolean }) {
   const { setMenuOpen, menuOpen } = useStore()
   return (
     <header className={cx('z-30 w-full', overlay ? 'absolute inset-x-0 top-0' : 'relative bg-cream')}>
-      <div className="mx-auto flex items-center justify-between gap-4 px-4 pt-5 md:px-[34px] md:pt-[30px]">
+      <div className="mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-5 md:px-[34px] md:pt-[30px]">
         <Link to="/" className="shrink-0 rounded-field">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <div className="flex shrink-0 items-center justify-end gap-2 lg:order-last">
+          <BagButton />
+          <Button variant="outline" size="sm" className="!tracking-[0.06em]" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            Menu
+          </Button>
+        </div>
+        <nav aria-label="Main" className="order-last flex w-full flex-wrap items-center gap-x-0.5 gap-y-1 overflow-x-auto pb-1 lg:order-none lg:w-auto lg:gap-x-1 lg:flex-nowrap lg:overflow-visible lg:pb-0">
           {nav.map((n) => (
             <NavLink
               key={n.to}
@@ -72,7 +78,7 @@ export function Header({ overlay }: { overlay?: boolean }) {
               end
               className={({ isActive }) =>
                 cx(
-                  'inline-flex h-10 items-center whitespace-nowrap rounded-control px-3 text-[14px] font-semibold transition-colors',
+                  'inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-control px-2 text-[12px] font-semibold transition-colors sm:h-9 sm:px-2.5 sm:text-[13px] lg:h-10 lg:px-3 lg:text-[14px]',
                   isActive ? 'bg-wine text-on-dark' : 'text-wine hover:bg-cream-2',
                 )
               }
@@ -81,12 +87,6 @@ export function Header({ overlay }: { overlay?: boolean }) {
             </NavLink>
           ))}
         </nav>
-        <div className="flex shrink-0 items-center justify-end gap-2">
-          <BagButton />
-          <Button variant="outline" size="sm" className="!tracking-[0.06em]" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
-            Menu
-          </Button>
-        </div>
       </div>
     </header>
   )
