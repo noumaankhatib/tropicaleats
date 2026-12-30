@@ -168,9 +168,11 @@ No build settings are needed, because `vercel.json` holds them:
   builds a plain static site to `dist/` and skips the Cloudflare plugin.
 - Output directory: `dist`.
 - API: `api/index.ts` is a Vercel Function that runs the same Hono API from
-  `src/server/app.ts` (stock, promo, order, subscribe). `api/index.ts` is a
-  catch-all for the 4 routes; it does not add a `/api` base path because the
-  routes already include it.
+  `src/server/app.ts` (stock, promo, order, subscribe). Vercel detects the
+  Node.js runtime by itself; do not add a `functions` runtime block in
+  `vercel.json`, because wrong runtime names fail the build with
+  `invalid_function_runtime`. `api/index.ts` does not add a `/api` base path
+  because the routes already include it.
 - Rewrites: `/api/*` goes to the API function. Every other path goes to
   `/index.html`, so page links work on refresh.
 
