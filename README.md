@@ -63,8 +63,13 @@ src/
   App.tsx           Routes
   main.tsx          App entry
   styles.css        Design tokens and base styles
+  server/
+    app.ts          Hono API (stock, promo, order, newsletter), shared by both deploys
   worker/
-    index.ts        Cloudflare Worker API (stock, promo, order, newsletter)
+    index.ts        Cloudflare Worker: runs the API and serves the static site
+api/
+  index.ts          Vercel Function: runs the shared Hono API
+vercel.json         Vercel build, function runtime, rewrites
   lib/
     pricing.ts      Promo codes, line totals and order totals
     stock.ts        Live stock from /api/stock
@@ -143,6 +148,8 @@ set in `src/worker/index.ts`.
 
 ## Deploy
 
+### Cloudflare Workers
+
 The project builds as a Cloudflare Worker with static assets. Build first:
 
 ```bash
@@ -151,6 +158,31 @@ bun run build
 
 Then deploy with Wrangler from the project folder. `wrangler.jsonc` and
 `deploy.json` hold the worker name (`farm-produce`) and settings.
+
+### Vercel
+
+The project can also deploy on Vercel. Import the repo in Vercel and deploy.
+No build settings are needed, because `vercel.json` holds them:
+
+- Build command: `bun run build:vercel` (`vite build --mode vercel`). This
+  builds a plain static site to `dist/` and skips the Cloudflare plugin.
+- Output directory: `dist`.
+- API: `api/index.ts` is a Vercel Function that runs the same Hono API from
+  `src/server/app.ts` (stock, promo, order, subscribe). `api/index.ts` is a
+  catch-all for the 4 routes; it does not add a `/api` base path because the
+  routes already include it.
+- Rewrites: `/api/*` goes to the API function. Every other path goes to
+  `/index.html`, so page links work on refresh.
+
+To test the Vercel build locally:
+
+```bash
+bun run build:vercel
+```
+
+Note: the Cloudflare Worker (`src/worker/index.ts`) and the Vercel
+Function (`api/index.ts`) both use `src/server/app.ts`. Edit API routes there
+once and both deploys get the change.
 
 ## Notes
 
