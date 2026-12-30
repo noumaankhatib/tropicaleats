@@ -75,7 +75,6 @@ vercel.json         Vercel build and SPA rewrite
     stock.ts        Live stock from /api/stock
     store.tsx       Bag, currency, orders and toasts (saved in the browser)
     title.ts        Browser page title
-    tokens.ts       Design tokens for the style guide
   components/
     Chrome.tsx      Header, menu overlay, bag drawer, footer
     HeroCarousel.tsx  Home page hero carousel
@@ -117,7 +116,7 @@ Current products (all prices in ₹):
 | A1 Fresh Alphonso Mangoes (Premium) | Fresh Alphonso Mangoes | Premium box ₹1,999 |
 | A2 Fresh Alphonso Mangoes (Classic) | Fresh Alphonso Mangoes | Classic box ₹1,299 |
 | A3 Fresh Alphonso Mangoes (Value) | Fresh Alphonso Mangoes | Value box ₹999 |
-| Alphonso Mangoes Pulp | Mango Pulp | 1 kg jar ₹499, two jars ₹949 |
+| Alphonso Mango Pulp | Mango Pulp | 1 kg jar ₹499, two jars ₹949 |
 
 The shelves Fruit Juices, Jams, Freeze-Dried Fruits, Coconut Products and Gift
 Boxes are shown as "Coming soon". Their chips are disabled until products are

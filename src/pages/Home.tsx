@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Star } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useRef } from 'react'
 import { Link } from 'react-router'
@@ -111,6 +111,30 @@ export function Home() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="bg-cream-2 py-24 md:py-32">
+        <Container>
+          <SectionHeading eyebrow={home.reviews.eyebrow} title={home.reviews.title} align="center">
+            <p>{home.reviews.intro}</p>
+          </SectionHeading>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {home.reviews.items.map((r) => (
+              <motion.figure key={r.name} {...rise} className="flex h-full flex-col rounded-card bg-paper p-7 shadow-card">
+                <span className="flex items-center gap-1 text-flame-ink" aria-label={`${r.rating} out of 5 stars`}>
+                  {Array.from({ length: r.rating }, (_, i) => (
+                    <Star key={i} className="size-4 fill-current" aria-hidden />
+                  ))}
+                </span>
+                <blockquote className="mt-4 flex-1 text-[16px] leading-relaxed text-ink">“{r.text}”</blockquote>
+                <figcaption className="mt-6 border-t border-line pt-4">
+                  <p className="font-serif text-[22px] text-wine">{r.name}</p>
+                  <p className="text-[14px] text-muted">{r.place}</p>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </Container>
       </section>
 
       <section className="border-t border-line">

@@ -46,7 +46,7 @@ export const gifting = {
   cta: 'See all products',
 }
 
-export type Category = 'Pesto' | 'Preserves' | 'Citrus' | 'Mango' | 'MangoPulp' | 'FreezeDried' | 'FruitJam' | 'FruitJuice' | 'Coconut' | 'GiftBoxes'
+export type Category = 'Mango' | 'MangoPulp' | 'FreezeDried' | 'FruitJam' | 'FruitJuice' | 'Coconut'
 export const categories: { id: Category; title: string; blurb: string; image: string; tint: string; soon?: boolean }[] = [
   { id: 'Mango', title: 'Fresh Alphonso Mangoes', blurb: 'Hand-picked Alphonso from our orchards.', image: 'te-mango-crate', tint: '#f7c873' },
   { id: 'MangoPulp', title: 'Mango Pulp', blurb: 'Smooth, 100% natural pulp.', image: 'te-mango-pulp-arrangement', tint: '#f5a95c' },
@@ -54,7 +54,6 @@ export const categories: { id: Category; title: string; blurb: string; image: st
   { id: 'FruitJam', title: 'Jams', blurb: 'Mixed fruit jam made with real fruits.', image: 'te-mixed-fruit-jam', tint: '#efa9b6', soon: true },
   { id: 'FreezeDried', title: 'Freeze-Dried Fruits', blurb: 'Light, crunchy mixed tropical fruits.', image: 'te-freeze-dried-fruits-pouch', tint: '#cfe2b0', soon: true },
   { id: 'Coconut', title: 'Coconut Products', blurb: 'Coconut oil, cream and desiccated coconut.', image: 'te-coconut-collection', tint: '#c6e0cc', soon: true },
-  { id: 'GiftBoxes', title: 'Gift Boxes', blurb: 'Mango, coconut and fruit treats in one box.', image: 'te-mixed-fruit-jam', tint: '#eec3a8', soon: true },
 ]
 
 export type Size = { id: string; label: string; price: number }
@@ -83,7 +82,6 @@ export type Product = ProductArt & {
   pairings: string[]
   badges: string[]
   season: string
-  recipes: string[]
 }
 
 export const products: Product[] = [
@@ -108,7 +106,6 @@ export const products: Product[] = [
     pairings: ['Eat fresh', 'Mango milkshake', 'Fruit bowls'],
     badges: ['In season', 'Hand-picked'],
     season: 'April to June',
-    recipes: [],
   },
   {
     slug: 'a1-fresh-alphonso-mangoes-premium',
@@ -128,7 +125,6 @@ export const products: Product[] = [
     pairings: ['Eat fresh', 'Gifting', 'Fruit bowls'],
     badges: ['Premium', 'A1 grade'],
     season: 'April to June',
-    recipes: [],
   },
   {
     slug: 'a2-fresh-alphonso-mangoes-classic',
@@ -148,7 +144,6 @@ export const products: Product[] = [
     pairings: ['Eat fresh', 'Mango milkshake', 'Fruit bowls'],
     badges: ['Classic', 'Hand-picked'],
     season: 'April to June',
-    recipes: [],
   },
   {
     slug: 'a3-fresh-alphonso-mangoes-value',
@@ -168,12 +163,11 @@ export const products: Product[] = [
     pairings: ['Eat fresh', 'Mango milkshake', 'Fruit bowls'],
     badges: ['Value', 'Hand-picked'],
     season: 'April to June',
-    recipes: [],
   },
   {
     slug: 'alphonso-mango-pulp',
     aspect: 1.146,
-    name: 'Alphonso Mangoes Pulp',
+    name: 'Alphonso Mango Pulp',
     kind: 'Mango pulp',
     category: 'MangoPulp',
     image: 'te-mango-pulp-arrangement',
@@ -191,7 +185,6 @@ export const products: Product[] = [
     pairings: ['Mango milkshake', 'Ice cream', 'Smoothies'],
     badges: ['100% natural', 'No preservatives'],
     season: 'Available all year',
-    recipes: [],
   },
 ]
 
@@ -208,109 +201,7 @@ export const heroItems: HeroItem[] = [
   { slug: 'te-coconut-milk', name: 'Coconut Milk', kind: 'Rich and creamy', image: 'te-coconut-milk', aspect: 0.407, ring: 'COCONUT MILK · RICH & CREAMY · ' },
 ]
 
-export type Course = 'Starter' | 'Main' | 'Sweet'
-export type Recipe = {
-  slug: string
-  title: string
-  image: string
-  course: Course
-  minutes: number
-  serves: number
-  intro: string
-  products: string[]
-  ingredients: string[]
-  steps: string[]
-}
-
-export const recipes: Recipe[] = [
-  {
-    slug: 'pistachio-trofie',
-    title: 'Trofie with Smeraldo and lemon',
-    image: 'r-pasta',
-    course: 'Main',
-    minutes: 20,
-    serves: 4,
-    intro: 'The supper we make when the pistachio harvest is in and nobody wants to cook.',
-    products: ['smeraldo'],
-    ingredients: ['400 g trofie or other short pasta', '1 jar Smeraldo pistachio pesto', '1 unwaxed lemon', 'A handful of shelled pistachios', 'Olive oil and sea salt'],
-    steps: [
-      'Cook the pasta in well-salted water until just tender. Keep a cup of the cooking water.',
-      'Spoon the pesto into a warm bowl and loosen it with three tablespoons of the pasta water.',
-      'Drain the pasta, toss it through the pesto and add more water until it coats every piece.',
-      'Finish with lemon zest, crushed pistachios and a thread of olive oil.',
-    ],
-  },
-  {
-    slug: 'fig-ricotta-crostini',
-    title: 'Ricotta crostini with figs and walnuts',
-    image: 'r-crostini',
-    course: 'Starter',
-    minutes: 10,
-    serves: 6,
-    intro: 'Five minutes, one jar, and the aperitivo is ready.',
-    products: ['fichi-e-noci'],
-    ingredients: ['1 small sourdough loaf', '250 g fresh ricotta', '½ jar Fichi e Noci', 'A few walnuts', 'Thyme and black pepper'],
-    steps: [
-      'Slice the bread thinly and toast it until golden at the edges.',
-      'Spread each slice with ricotta and season with pepper.',
-      'Top with a spoonful of fig preserve, a broken walnut and a few thyme leaves.',
-    ],
-  },
-  {
-    slug: 'orange-olive-oil-cake',
-    title: 'Olive oil cake with marmalade glaze',
-    image: 'r-cake',
-    course: 'Sweet',
-    minutes: 60,
-    serves: 8,
-    intro: 'A moist, plain cake that lets the oranges speak. It keeps for days under a cloth.',
-    products: ['arance-a-fette', 'citrus-crate'],
-    ingredients: ['3 eggs', '200 g sugar', '160 ml extra virgin olive oil', 'Zest and juice of 2 oranges', '220 g flour', '2 tsp baking powder', '½ jar Arance a Fette'],
-    steps: [
-      'Heat the oven to 175°C and line a 22 cm tin.',
-      'Whisk the eggs and sugar until pale, then pour in the oil slowly while whisking.',
-      'Add the zest and juice, then fold in the flour and baking powder.',
-      'Bake for 40 minutes, until a skewer comes out clean.',
-      'Warm the marmalade with a spoon of water and lay the slices over the warm cake.',
-    ],
-  },
-  {
-    slug: 'pesto-rosso-bruschetta',
-    title: 'Bruschetta with Pesto Rosso and burrata',
-    image: 'r-bruschetta',
-    course: 'Starter',
-    minutes: 15,
-    serves: 4,
-    intro: 'Grilled bread, a red jar and a soft cheese: the whole of August on a plate.',
-    products: ['pesto-rosso'],
-    ingredients: ['4 thick slices of country bread', '1 clove garlic', '½ jar Pesto Rosso', '1 burrata', 'Basil leaves and olive oil'],
-    steps: [
-      'Grill the bread until charred in places and rub it with the cut garlic.',
-      'Spread a generous layer of Pesto Rosso over each slice.',
-      'Tear the burrata over the top, add basil and finish with olive oil and salt.',
-    ],
-  },
-  {
-    slug: 'mulberry-crostata',
-    title: 'Black mulberry crostata',
-    image: 'r-tart',
-    course: 'Sweet',
-    minutes: 75,
-    serves: 8,
-    intro: 'Every Sunday in June. The lattice does not need to be neat.',
-    products: ['gelsi-neri'],
-    ingredients: ['300 g flour', '150 g cold butter', '100 g sugar', '1 egg and 1 yolk', 'Zest of 1 lemon', '1 jar Gelsi Neri'],
-    steps: [
-      'Rub the butter into the flour and sugar, then bind with the egg, yolk and lemon zest. Chill for 30 minutes.',
-      'Roll two thirds of the pastry into a 24 cm tin and spread the jam over it.',
-      'Cut the rest into strips and lay a loose lattice on top.',
-      'Bake at 180°C for 35 minutes, until golden. Cool before slicing.',
-    ],
-  },
-]
-
 export const home = {
-  ringFallback: 'IN FORMA DI CONSERVA · ',
   discover: 'Discover the product',
   scroll: 'Scroll to discover',
   statement: {
@@ -319,11 +210,6 @@ export const home = {
     accent: '',
     body: 'As one of Maharashtra’s largest producers of Alphonso, we take pride in quality, innovation, and sustainability.',
   },
-  bestsellers: { eyebrow: 'LOVED BY MANY', title: 'The favourites never stay on the shelf.', cta: 'See all products' },
-  larder: [
-    { name: 'Fresh Alphonso Mango', image: 'te-mango-crate', tint: '#fbe3b8', price: '₹999', soon: false },
-    { name: 'Fresh Pulps', image: 'te-mango-pulp', tint: '#fbdcab', price: '₹499', soon: false },
-  ] as { name: string; image: string; tint: string; price?: string; soon?: boolean }[],
   categories: { eyebrow: 'EXPLORE OUR COLLECTION', title: 'Goodness comes in many forms.' },
   story: {
     eyebrow: 'Our farm',
@@ -332,7 +218,16 @@ export const home = {
     highlight: 'Mr. Kamal Kasam Kazi',
     cta: 'Read our story',
   },
-  recipes: { eyebrow: 'In the kitchen', title: 'What to make with a jar', cta: 'All recipes' },
+  reviews: {
+    eyebrow: 'Customer reviews',
+    title: 'Loved by mango lovers',
+    intro: 'Real words from families who wait for our Alphonso season every year.',
+    items: [
+      { name: 'Priya Deshmukh', place: 'Pune', rating: 5, text: 'The mangoes arrived fresh and the aroma filled the whole house. Every single one was sweet and ripe. We will order again next season.' },
+      { name: 'Rahul Sharma', place: 'Mumbai', rating: 5, text: 'I ordered the A1 premium box for my parents. They said it was the best Alphonso they had eaten in years. Packing was neat and safe.' },
+      { name: 'Sneha Patil', place: 'Nashik', rating: 5, text: 'The mango pulp tastes like fresh mango, not like the tins from the shop. My kids finished one jar in two days. Highly recommended.' },
+    ],
+  },
   promises: [
     { title: 'Grown in our farms', body: 'Our own orchards, our own harvest.' },
     { title: 'Picked with care', body: 'Every mango handled with care.' },
@@ -386,22 +281,11 @@ export const farm = {
     { when: 'Mid-April to mid-May', what: 'Peak Alphonso season' },
   ],
   seasonClosing: 'A short season, a lot of care, and a taste worth waiting for.',
-  kitchenTitle: 'The farmhouse kitchen',
-  kitchenBody:
-    'Our kitchen is a converted olive store at the bottom of the hill. We cook in copper pans, sixty jars at a time, and label every batch with the day it was made. Visitors are welcome on Saturday mornings from April to October.',
-  visitCta: 'Write to arrange a visit',
-}
-
-export const recipesPage = {
-  eyebrow: 'Recipes',
-  title: 'Cook with a jar',
-  intro: 'Simple dishes from the farmhouse table, each built around something from the larder.',
-  empty: 'No recipes in this course yet.',
 }
 
 export const shop = {
   eyebrow: 'FROM OUR FARMS TO YOUR TABLE',
-  title: 'Everything from the hill',
+  title: 'Everything from our farms',
   intro: 'Explore the flavours of our farms, from freshly harvested mangoes to smooth mango pulp, refreshing juices and delicious fruit preserves. Every product brings a taste of nature closer to home.',
   searchLabel: 'Search the shop',
   searchPlaceholder: 'Search mangoes, pulp, juice, jams…',
@@ -414,7 +298,6 @@ export const shop = {
     { id: 'name', label: 'Name' },
   ],
   empty: { title: 'Nothing on this shelf', body: 'Try another word or clear the filters.', cta: 'Clear filters' },
-  stockError: 'We could not check stock just now. Everything is shown as available.',
 }
 
 export const productPage = {
@@ -428,7 +311,6 @@ export const productPage = {
   quantity: 'Quantity',
   ingredients: 'Ingredients',
   pairings: 'Good with',
-  recipes: 'Cook with it',
   related: 'From the same shelf',
   notFound: 'We could not find that jar.',
 }

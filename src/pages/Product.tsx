@@ -2,9 +2,9 @@ import { Check, Leaf, Truck } from 'lucide-react'
 import { useState } from 'react'
 import { useParams } from 'react-router'
 
-import { JarTile, ProductCard, RecipeCard, stockFor } from '../components/Cards'
+import { JarTile, ProductCard, stockFor } from '../components/Cards'
 import { Badge, Button, Container, Crumb, OptionCard, QtyStepper, Skeleton } from '../components/ui'
-import { productPage as copy, products, recipes } from '../content'
+import { productPage as copy, products } from '../content'
 import { productBySlug } from '../lib/pricing'
 import { useStock } from '../lib/stock'
 import { useStore } from '../lib/store'
@@ -30,7 +30,6 @@ function ProductView({ slug }: { slug: string }) {
   const soldOut = n === 0
   const price = product.sizes.find((s) => s.id === size)!.price
   const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4)
-  const cook = recipes.filter((r) => r.products.includes(product.slug))
 
   const onAdd = () => {
     add(product, size, qty)
@@ -129,19 +128,6 @@ function ProductView({ slug }: { slug: string }) {
           </dl>
         </div>
       </Container>
-
-      {cook.length > 0 && (
-        <section className="bg-cream-2 py-20">
-          <Container>
-            <h2 className="font-serif text-[40px] text-wine">{copy.recipes}</h2>
-            <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {cook.map((r) => (
-                <RecipeCard key={r.slug} recipe={r} />
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
 
       <section className="py-20">
         <Container>
