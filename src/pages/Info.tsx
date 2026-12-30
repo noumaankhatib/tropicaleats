@@ -1,5 +1,5 @@
 import { Button, buttonClass, Container, SectionHeading, Sprig } from '../components/ui'
-import { brand, gifting, partner } from '../content'
+import { brand, gifting, img, partner } from '../content'
 import { useTitle } from '../lib/title'
 
 export function Partner() {
@@ -33,6 +33,12 @@ export function Gifting() {
         </SectionHeading>
       </div>
       <p className="mt-4 max-w-xl text-muted">{gifting.body}</p>
+      <img
+        src={img('gifting-hamper')}
+        alt="Tropical Eats gift hamper with a box of Alphonso mangoes, a jar of mango pulp, a jar of mango jam and a gift tag"
+        loading="lazy"
+        className="mt-10 w-full max-w-4xl rounded-card shadow-card"
+      />
       <div className="mt-8">
         <Button to="/shop">{gifting.cta}</Button>
       </div>
