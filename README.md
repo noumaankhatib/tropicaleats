@@ -68,8 +68,8 @@ src/
   worker/
     index.ts        Cloudflare Worker: runs the API and serves the static site
 api/
-  index.ts          Vercel Function: runs the shared Hono API
-vercel.json         Vercel build, function runtime, rewrites
+  [...route].ts     Vercel Function: runs the shared Hono API
+vercel.json         Vercel build and SPA rewrite
   lib/
     pricing.ts      Promo codes, line totals and order totals
     stock.ts        Live stock from /api/stock
@@ -167,13 +167,14 @@ No build settings are needed, because `vercel.json` holds them:
 - Build command: `bun run build:vercel` (`vite build --mode vercel`). This
   builds a plain static site to `dist/` and skips the Cloudflare plugin.
 - Output directory: `dist`.
-- API: `api/index.ts` is a Vercel Function that runs the same Hono API from
-  `src/server/app.ts` (stock, promo, order, subscribe). Vercel detects the
-  Node.js runtime by itself; do not add a `functions` runtime block in
-  `vercel.json`, because wrong runtime names fail the build with
-  `invalid_function_runtime`. `api/index.ts` does not add a `/api` base path
-  because the routes already include it.
-- Rewrites: `/api/*` goes to the API function. Every other path goes to
+- API: `api/[...route].ts` is a Vercel Function that runs the same Hono API
+  from `src/server/app.ts` (stock, promo, order, subscribe). It uses the
+  Node.js runtime through `getRequestListener` from `@hono/node-server`.
+  Vercel detects the Node.js runtime by itself; do not add a `functions`
+  runtime block in `vercel.json`, because wrong runtime names fail the build
+  with `invalid_function_runtime`. The catch-all file name keeps the full
+  `/api/...` path, so the API routes match as written.
+- Rewrites: every path that is not a file or a function goes to
   `/index.html`, so page links work on refresh.
 
 To test the Vercel build locally:
@@ -183,7 +184,7 @@ bun run build:vercel
 ```
 
 Note: the Cloudflare Worker (`src/worker/index.ts`) and the Vercel
-Function (`api/index.ts`) both use `src/server/app.ts`. Edit API routes there
+Function (`api/[...route].ts`) both use `src/server/app.ts`. Edit API routes there
 once and both deploys get the change.
 
 ## Notes
