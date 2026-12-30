@@ -98,25 +98,26 @@ export function MenuOverlay() {
   return (
     <AnimatePresence>
       {menuOpen && (
-        <motion.div
-          ref={ref}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          initial={{ clipPath: 'inset(0 0 100% 0)' }}
-          animate={{ clipPath: 'inset(0 0 0% 0)' }}
-          exit={{ clipPath: 'inset(0 0 100% 0)' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="on-dark fixed inset-0 z-50 overflow-y-auto bg-maroon-deep text-on-dark"
-        >
-          <div className="mx-auto flex min-h-full max-w-[1440px] flex-col px-4 py-5 md:px-[34px] md:py-[30px]">
-            <div className="flex items-center justify-between">
+        <motion.div className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <button type="button" aria-label="Close menu" tabIndex={-1} className="absolute inset-0 bg-maroon-deep/55 backdrop-blur-[2px]" onClick={() => setMenuOpen(false)} />
+          <motion.div
+            ref={ref}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', damping: 32, stiffness: 300 }}
+            className="on-dark absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col overflow-y-auto bg-maroon-deep text-on-dark shadow-drawer"
+          >
+            <div className="flex items-center justify-between border-b border-on-dark/15 px-6 py-5">
               <CurrencySwitch dark />
               <IconButton label="Close menu" tone="dark" size="md" data-autofocus onClick={() => setMenuOpen(false)}>
                 <X className="size-5" aria-hidden />
               </IconButton>
             </div>
-            <nav aria-label="Main" className="mt-10 flex-1 md:mt-16">
+            <nav aria-label="Main" className="flex-1 px-6">
               <ul className="flex flex-col">
                 {nav.map((n, i) => (
                   <motion.li key={n.to} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06 }} className="border-b border-on-dark/15">
@@ -124,22 +125,22 @@ export function MenuOverlay() {
                       to={n.to}
                       end
                       onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) => cx('group flex items-baseline justify-between gap-6 py-4 md:py-5', isActive && '[&_.label]:text-flame [&_.label]:italic')}
+                      className={({ isActive }) => cx('group flex items-baseline justify-between gap-4 py-4', isActive && '[&_.label]:text-flame [&_.label]:italic')}
                     >
-                      <span className="label font-serif text-[40px] leading-none transition-colors group-hover:text-flame md:text-[72px]">{n.label}</span>
-                      <span className="hidden text-[14px] text-on-dark-muted md:block">{n.note}</span>
+                      <span className="label font-serif text-[32px] leading-none transition-colors group-hover:text-flame">{n.label}</span>
+                      <span className="hidden text-[13px] text-on-dark-muted sm:block">{n.note}</span>
                     </NavLink>
                   </motion.li>
                 ))}
               </ul>
             </nav>
-            <div className="mt-10 flex flex-col gap-2 text-[14px] text-on-dark-muted md:flex-row md:justify-between">
+            <div className="flex flex-col gap-2 border-t border-on-dark/15 px-6 py-5 text-[14px] text-on-dark-muted">
               <span>{brand.place}</span>
               <a className="underline-offset-4 hover:text-on-dark hover:underline" href={`mailto:${brand.email}`}>
                 {brand.email}
               </a>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
