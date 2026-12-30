@@ -93,7 +93,7 @@ export function Home() {
 
       <section className="on-dark bg-maroon-deep text-on-dark">
         <div className="grid md:grid-cols-2">
-          <img src={img('farm-mango-harvest')} alt="Hands picking ripe Alphonso mangoes from a tree into a wicker basket" loading="lazy" className="h-[420px] w-full object-cover md:h-full md:min-h-[640px]" />
+          <img src={img('farm-mango-sunset')} alt="Mango trees full of fruit on stone terraces by a farmhouse above the sea at sunset" loading="lazy" className="h-[420px] w-full object-cover md:h-full md:min-h-[640px]" />
           <div className="flex flex-col justify-center px-4 py-20 md:px-16 lg:px-24">
             <SectionHeading eyebrow={home.story.eyebrow} title={home.story.title} dark>
               <p>

@@ -11,7 +11,7 @@ export function Farm() {
   return (
     <>
       <section className="on-dark relative isolate overflow-hidden bg-maroon">
-        <img src={img('farm-mango-harvest')} alt="" aria-hidden className="absolute inset-0 -z-10 size-full object-cover object-center" />
+        <img src={img('farm-mango-sunset')} alt="" aria-hidden className="absolute inset-0 -z-10 size-full object-cover object-center" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-maroon/85 via-maroon/80 to-maroon/95" />
         <Container className="grid gap-10 pb-14 pt-14 md:gap-12 md:pb-20 md:pt-24 lg:grid-cols-[1fr_0.8fr] lg:items-end">
           <SectionHeading as="h1" eyebrow={farm.eyebrow} title={farm.title} dark>
