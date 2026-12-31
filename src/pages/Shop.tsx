@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ProductCard } from '../components/Cards'
-import { Button, Chip, Container, EmptyState, SectionHeading, Select, Skeleton } from '../components/ui'
+import { Button, Chip, Container, EmptyState, Select, Skeleton } from '../components/ui'
 import { categories, products, shop, type Category } from '../content'
 import { useStock } from '../lib/stock'
 import { useTitle } from '../lib/title'
@@ -35,9 +35,7 @@ export function Shop() {
 
   return (
     <Container className="pb-28 pt-12 md:pt-16">
-      <SectionHeading as="h1" eyebrow={shop.eyebrow} title={shop.title}>
-        <p>{shop.intro}</p>
-      </SectionHeading>
+      <h1 className="text-balance font-serif text-[26px] leading-[1.05] text-wine sm:text-[32px] md:text-[40px]">{shop.title}</h1>
 
       <div className="mt-12 flex flex-col gap-4 border-y border-line py-5 lg:flex-row lg:items-end lg:justify-between">
         <div role="group" aria-label="Shelf" className="flex flex-wrap gap-2">

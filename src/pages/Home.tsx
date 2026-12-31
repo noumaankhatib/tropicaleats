@@ -105,7 +105,7 @@ export function Home() {
               </p>
             </SectionHeading>
             <div className="mt-10">
-              <Button to="/farm" variant="ghost">
+              <Button to="/our-story" variant="ghost">
                 {home.story.cta} <ArrowRight className="size-4" aria-hidden />
               </Button>
             </div>

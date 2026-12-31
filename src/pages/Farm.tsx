@@ -7,7 +7,7 @@ import { useTitle } from '../lib/title'
 const rise = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const } }
 
 export function Farm() {
-  useTitle('Our farm')
+  useTitle('Our story')
   return (
     <>
       <section className="on-dark relative isolate overflow-hidden bg-maroon">
@@ -76,6 +76,7 @@ export function Farm() {
           </div>
         </Container>
       </section>
+
     </>
   )
 }

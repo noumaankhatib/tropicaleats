@@ -1,6 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { BagDrawer, Footer, Header, MenuOverlay, Toaster } from './components/Chrome'
 import { StoreProvider } from './lib/store'
@@ -11,6 +11,7 @@ import { Gifting, Partner } from './pages/Info'
 import { NotFound } from './pages/NotFound'
 import { ProductPage } from './pages/Product'
 import { Shop } from './pages/Shop'
+import { Visit } from './pages/Visit'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -38,7 +39,9 @@ function Shell() {
           <Route index element={<Home />} />
           <Route path="shop" element={<Shop />} />
           <Route path="shop/:slug" element={<ProductPage />} />
-          <Route path="farm" element={<Farm />} />
+          <Route path="our-story" element={<Farm />} />
+          <Route path="farm" element={<Navigate to="/our-story" replace />} />
+          <Route path="visit" element={<Visit />} />
           <Route path="partner" element={<Partner />} />
           <Route path="gifting" element={<Gifting />} />
           <Route path="bag" element={<Bag />} />

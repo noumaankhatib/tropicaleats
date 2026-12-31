@@ -13,14 +13,15 @@ content file, `src/content.ts`.
 | `/` | Home page: hero carousel, statement banner, shop shelves, our farm story, promises. |
 | `/shop` | All products, with shelf chips, search and sort. |
 | `/shop/:slug` | Product page: photo, sizes, price, details, add to bag. |
-| `/farm` | Our roots. Our journey. Timeline, stats, seasons and the important dates. |
+| `/our-story` | Our roots. Our journey. Timeline, stats, seasons and the important dates. (`/farm` redirects here.) |
+| `/visit` | Farm visit: when visits are open and a booking request form. |
 | `/partner` | Become a Partner page. |
 | `/gifting` | Gifting page. |
 | `/bag` | Bag and checkout form. |
 | `/order/:reference` | Order confirmation. |
 
 The top bar has the logo, Home, Shop, Become a Partner, Gifting, Farm visit,
-the Bag button and the Menu button. Menu opens the full-screen menu.
+the Bag button and the Menu button. Menu opens a side panel from the right.
 
 ## Tech stack
 

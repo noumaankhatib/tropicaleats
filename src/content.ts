@@ -27,7 +27,7 @@ export const nav = [
   { to: '/shop', label: 'Shop', note: 'All products' },
   { to: '/partner', label: 'Become a Partner', note: 'Stock our products' },
   { to: '/gifting', label: 'Gifting', note: 'Hampers and gift boxes' },
-  { to: '/farm', label: 'Farm visit', note: 'Our roots. Our journey.' },
+  { to: '/visit', label: 'Farm visit', note: 'Book a day in our orchards.' },
 ]
 
 export const partner = {
@@ -283,10 +283,64 @@ export const farm = {
   seasonClosing: 'A short season, a lot of care, and a taste worth waiting for.',
 }
 
+export const visit = {
+  eyebrow: 'Farm visit',
+  title: 'Visit our farms in Ratnagiri and Raigad',
+  intro: 'Walk through our Alphonso orchards. See the mango trees, watch the handpicking, and learn how we ripen our fruit naturally. Visits are by appointment only, so every guest gets a proper tour.',
+  form: {
+    title: 'Book your visit',
+    intro: 'Tell us when you want to come. We will contact you within one working day to confirm your slot and share the farm address.',
+    name: 'Your name',
+    email: 'Email',
+    phone: 'Phone number',
+    date: 'Date you want to visit',
+    calendar: {
+      prev: 'Previous month',
+      next: 'Next month',
+      weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      hint: 'Visits run every day, from late April to mid-May. Pick a date at least 3 days from today.',
+      selected: (d: string) => `Selected date: ${d}`,
+    },
+    slot: 'Time of day',
+    slots: [
+      { id: 'morning', label: 'Morning (9 am to 12 pm)' },
+      { id: 'afternoon', label: 'Afternoon (12 pm to 3 pm)' },
+      { id: 'evening', label: 'Evening (3 pm to 6 pm)' },
+    ],
+    visitors: {
+      legend: 'Who is coming',
+      rows: [
+        { id: 'adults' as const, label: 'Adults', hint: 'Age 14 and above' },
+        { id: 'kids' as const, label: 'Children', hint: 'Age 7 to 13' },
+        { id: 'small' as const, label: 'Children below 7', hint: 'Free entry' },
+      ],
+      total: 'Total guests',
+      free: 'Free for our customers',
+      error: 'Choose 1 to 20 people.',
+    },
+    submit: 'Book visit',
+    sending: 'Sending…',
+    successTitle: 'Your visit request is in',
+    successIntro: (name: string) => `Thank you, ${name.trim().split(/\s+/)[0]}. We have your request and will contact you within one working day.`,
+    refLabel: 'Your reference',
+    details: { date: 'Date', slot: 'Time', guests: 'Guests' },
+    guestsCount: (n: number) => `${n} ${n === 1 ? 'guest' : 'guests'}`,
+    nextTitle: 'What happens next',
+    next: ['We check your request within one working day.', 'We call or email you to confirm your date and time.', 'We share the farm address and route for your visit.'],
+    another: 'Make another request',
+  },
+  photo: { src: 'farm-mango-sunset', alt: 'Alphonso mango trees in our orchard' },
+  faqTitle: 'Frequently asked questions',
+  faq: [
+    { q: 'Where is the farm located?', a: 'Our farms are in Ratnagiri and Raigad in Maharashtra. We share the exact address and route after we confirm your booking.' },
+    { q: 'When can I visit the farm?', a: 'During the harvest season, from late April to mid-May, Monday to Sunday, 9 am to 6 pm.' },
+    { q: 'How do I book a farm visit?', a: 'Pick a date and time in the booking form on this page. Send the form at least 3 days before the date you want. We will contact you within one working day to confirm.' },
+    { q: 'Can I change or cancel my visit?', a: 'Yes. Write to care@tropicaleats.in with your reference and the new date. We will help you find another slot.' },
+  ],
+}
+
 export const shop = {
-  eyebrow: 'FROM OUR FARMS TO YOUR TABLE',
-  title: 'Everything from our farms',
-  intro: 'Explore the flavours of our farms, from freshly harvested mangoes to smooth mango pulp, refreshing juices and delicious fruit preserves. Every product brings a taste of nature closer to home.',
+  title: 'Shop all products',
   searchLabel: 'Search the shop',
   searchPlaceholder: 'Search mangoes, pulp, juice, jams…',
   all: 'Everything',
@@ -359,7 +413,7 @@ export const footer = {
   newsletterDone: 'Thank you. We will write again when the next season starts.',
   columns: [
     { title: 'Shop', links: [{ to: '/shop', label: 'All products' }, { to: '/shop?c=Mango', label: 'Fresh Alphonso Mangoes' }, { to: '/shop?c=MangoPulp', label: 'Mango Pulp' }] },
-    { title: 'Tropical Eats', links: [{ to: '/farm', label: 'Our story' }, { to: '/partner', label: 'Become a Partner' }, { to: '/gifting', label: 'Gifting' }] },
+    { title: 'Tropical Eats', links: [{ to: '/our-story', label: 'Our story' }, { to: '/visit', label: 'Farm visit' }, { to: '/partner', label: 'Become a Partner' }, { to: '/gifting', label: 'Gifting' }] },
     { title: 'Help', links: [{ to: '/bag', label: 'Your bag' }] },
   ],
   legal: '© 2026 Tropical Eats. All rights reserved.',

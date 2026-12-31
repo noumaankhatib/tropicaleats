@@ -69,6 +69,27 @@ app.post('/api/order', async (c) => {
   return c.json({ reference, total: t.total })
 })
 
+app.post('/api/visit', async (c) => {
+  const b = await read(c.req.raw)
+  const fields: Record<string, string> = {}
+  if (str(b, 'name').length < 2) fields.name = 'Tell us your name.'
+  if (!EMAIL.test(str(b, 'email', 254))) fields.email = 'Enter a valid email address.'
+  const phone = str(b, 'phone', 20).replace(/[\s-]/g, '')
+  if (!/^\+?\d{10,13}$/.test(phone)) fields.phone = 'Enter a valid phone number.'
+  const date = str(b, 'date', 10)
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T00:00:00Z`) : null
+  // India time (UTC+5:30) keeps the "3 days from today" rule in line with the calendar.
+  const min = new Date(Date.now() + 5.5 * 3600000 + 3 * 86400000).toISOString().slice(0, 10)
+  if (!day || Number.isNaN(day.getTime()) || date !== day.toISOString().slice(0, 10)) fields.date = 'Choose a valid date.'
+  else if (date < min) fields.date = 'Choose a date at least 3 days from today.'
+  if (!b.slot || !['morning', 'afternoon', 'evening'].includes(str(b, 'slot'))) fields.slot = 'Choose a time of day.'
+  const guests = typeof b.guests === 'number' ? b.guests : NaN
+  if (!Number.isInteger(guests) || guests < 1 || guests > 20) fields.guests = 'Choose 1 to 20 people.'
+  if (Object.keys(fields).length) return c.json({ error: 'Check the highlighted fields.', fields }, 400)
+  const reference = `VE-${Math.random().toString(36).slice(2, 7).toUpperCase()}`
+  return c.json({ reference })
+})
+
 app.post('/api/subscribe', async (c) => {
   const email = str(await read(c.req.raw), 'email')
   if (!EMAIL.test(email)) return c.json({ error: 'Enter a valid email address.' }, 400)
